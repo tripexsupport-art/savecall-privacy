@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveCall — Privacy Policy</title>
+  <style>
+    :root {
+      --accent: #4F46E5;
+      --text:   #111827;
+      --muted:  #6B7280;
+      --sub:    #F9FAFB;
+      --border: #E5E7EB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --text:#F3F4F6; --muted:#9CA3AF; --sub:#1F2937; --border:#374151; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      background: #ffffff;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 52px 24px 96px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+    .bmark {
+      width: 30px; height: 30px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: #fff;
+      flex-shrink: 0;
+    }
+    .bname { font-size: 17px; font-weight: 700; color: var(--accent); }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .updated {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 38px;
+    }
+
+    h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 44px;
+      margin-bottom: 12px;
+    }
+
+    p { margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 700; }
+
+    ul { padding-left: 18px; margin-bottom: 14px; }
+    li { margin-bottom: 5px; }
+
+    .callout {
+      background: var(--sub);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0 0; }
+
+    .contact {
+      margin-top: 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .contact h2 { margin-top: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.875em;
+      background: var(--sub);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="brand">
+  <div class="bmark">S</div>
+  <span class="bname">SaveCall</span>
+</div>
+
+<h1>Privacy Policy</h1>
+<span class="updated">Last updated: 12 August 2026</span>
+
+<p>SaveCall is a privacy-first call recorder for Android. This policy explains what the app does with call audio and other data, and — because SaveCall uses Android's Accessibility permission — explains exactly why, and what it does and does not do with that access.</p>
+
+<hr>
+
+<h2>1 · What SaveCall Records</h2>
+<p>With your permission, SaveCall records:</p>
+<ul>
+  <li>Phone calls (incoming and outgoing)</li>
+  <li>Voice calls made through WhatsApp, LINE, and WeChat</li>
+</ul>
+<p>Recording only happens for calls made or received on this device, and only once you have completed setup and granted the permissions described below.</p>
+
+<h2>2 · Where Your Recordings Go</h2>
+<div class="callout">
+  Every recording is encrypted with AES-256-GCM using a key generated and held inside your device's Android Keystore (hardware-backed secure storage) the moment it's saved. The unencrypted audio file is deleted immediately after encryption — it is never left readable on disk.
+</div>
+<ul>
+  <li>Recordings are stored <strong>only on your device</strong>. SaveCall has no server and does not upload, sync, or back up your recordings anywhere.</li>
+  <li>The encrypted vault is gated behind your device's biometric lock or PIN/pattern/password — set up once in the app, enforced by Android's BiometricPrompt system.</li>
+  <li>A recording is decrypted only for the moment you choose to play it back or share it, into a temporary file that is deleted again immediately afterward. It is never stored decrypted.</li>
+  <li>Deleting a recording in the app permanently removes the encrypted file. We have no copy and cannot recover it for you.</li>
+</ul>
+
+<h2>3 · Why SaveCall Uses Accessibility Permission</h2>
+<p>Android restricts direct call-audio recording (the <code>VOICE_CALL</code> audio source) to the phone's default dialer app only. To detect when a phone or VoIP call starts and ends without being the default dialer, SaveCall uses the Accessibility API — the same approach used by other call recorders in this category.</p>
+<p>Specifically, the Accessibility service is used <strong>solely</strong> to:</p>
+<ul>
+  <li>Detect when the phone call screen or a supported VoIP app's call screen appears or disappears, so recording starts and stops at the right time</li>
+</ul>
+<p>It does <strong>not</strong>:</p>
+<ul>
+  <li>Read, log, or transmit any screen content, text, or window data</li>
+  <li>Click, type, or interact with any app on your behalf</li>
+  <li>Access any app or data outside of detecting these call-start/call-end signals</li>
+</ul>
+
+<h2>4 · Permissions SaveCall Requests</h2>
+<ul>
+  <li><strong>Microphone</strong> — to capture call audio</li>
+  <li><strong>Phone state</strong> — to detect when a cellular call starts and ends</li>
+  <li><strong>Accessibility service</strong> — see Section 3</li>
+  <li><strong>Notifications</strong> — to show the required persistent "recording in progress" notification while a call is being recorded. SaveCall never records silently.</li>
+</ul>
+
+<h2>5 · What We Do Not Collect</h2>
+<ul>
+  <li>Names, email addresses, or contact lists</li>
+  <li>Location data</li>
+  <li>Analytics, crash reports, or usage tracking of any kind</li>
+  <li>Advertising identifiers — SaveCall shows no ads</li>
+  <li>Any copy of your call recordings — see Section 2</li>
+</ul>
+
+<h2>6 · Subscriptions</h2>
+<p>SaveCall's Premium features are offered as an in-app subscription, billed and processed entirely through Google Play Billing. We do not receive or store your payment card details. Your subscription status is checked against Google Play; no separate account or sign-up is required to use SaveCall.</p>
+
+<h2>7 · Call Recording Laws</h2>
+<div class="callout">
+  Recording laws vary by country and, within some countries, by state or region — some jurisdictions require every party's consent before a call is recorded. SaveCall is a recording tool; it is your responsibility as the user to know and follow the law that applies to you and the people you're calling. This is general information, not legal advice.
+</div>
+
+<h2>8 · Data Security</h2>
+<p>All recordings are encrypted at rest with AES-256-GCM using a hardware-backed Android Keystore key (Section 2). The app has no backend server, so there is no remote database of your data to be breached. The only network activity SaveCall performs is the Google Play Billing check described in Section 6.</p>
+
+<h2>9 · Children's Privacy</h2>
+<p>SaveCall is not directed at children and is not knowingly used by children under 13. We do not knowingly collect any information from children.</p>
+
+<h2>10 · Changes to This Policy</h2>
+<p>We may revise this policy from time to time. The current version is always available at this URL, with the date at the top updated to reflect the latest revision.</p>
+
+<div class="contact">
+  <h2>Contact &amp; Deletion Requests</h2>
+  <p>Since recordings never leave your device, there is nothing on our end to delete on your behalf — deleting a recording in the app is immediate and permanent. For any other privacy questions, please email:</p>
+  <p style="margin-top:10px"><a href="mailto:tripexsupport@gmail.com"><strong>tripexsupport@gmail.com</strong></a></p>
+  <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">We aim to respond to all privacy enquiries within 5 business days.</p>
+</div>
+
+</body>
+</html>
